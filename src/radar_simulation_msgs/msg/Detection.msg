@@ -1,0 +1,14 @@
+std_msgs/Header header
+bool detected
+int32 target_id
+string target_name
+bool target_is_aerial
+float64 range
+float64 bearing
+float64 altitude
+float64 radar_azimuth
+float64 scanner_x
+float64 scanner_y
+float64 measured_x
+float64 measured_y
+float64 measured_z

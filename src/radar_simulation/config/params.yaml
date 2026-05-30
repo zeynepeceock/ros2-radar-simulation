@@ -1,0 +1,32 @@
+# ROS2 Radar Simulation Parameters
+
+target_node:
+  ros__parameters:
+    publish_rate: 30.0
+
+radar_node:
+  ros__parameters:
+    max_range: 80.0
+    beam_width_deg: 8.0
+    rotation_speed_deg: 90.0
+    range_noise_std: 0.8
+    bearing_noise_std_deg: 1.5
+    publish_rate: 30.0
+
+tracking_node:
+  ros__parameters:
+    alpha: 0.55
+    beta: 0.25
+    coast_timeout_sec: 2.0
+    publish_rate: 30.0
+
+visualization_node:
+  ros__parameters:
+    max_range: 80.0
+    trail_length: 200
+    window_width: 1280
+    window_height: 720
+
+gazebo_sim_node:
+  ros__parameters:
+    publish_rate: 30.0

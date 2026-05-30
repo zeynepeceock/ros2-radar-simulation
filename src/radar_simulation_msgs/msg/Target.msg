@@ -1,0 +1,11 @@
+int32 id
+string name
+float64 x
+float64 y
+float64 z
+float64 vx
+float64 vy
+float64 heading
+float64 speed
+bool is_scanner
+bool is_aerial

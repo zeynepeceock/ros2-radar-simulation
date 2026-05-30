@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="radar_dish">
+    <static>false</static>
+    <link name="dish_link">
+      <pose>0 0 2.8 0 0 0</pose>
+      <collision name="dish_collision">
+        <geometry>
+          <box>
+            <size>0.6 0.15 0.08</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="dish_visual">
+        <geometry>
+          <box>
+            <size>0.6 0.15 0.08</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.75 0.78 0.8 1</ambient>
+          <diffuse>0.85 0.88 0.9 1</diffuse>
+        </material>
+      </visual>
+      <visual name="beam_visual">
+        <pose>0 20 0 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>2.0 40 0.05</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.0 0.9 0.2 0.35</ambient>
+          <diffuse>0.0 1.0 0.3 0.35</diffuse>
+          <emissive>0.0 0.8 0.2 1</emissive>
+        </material>
+      </visual>
+      <visual name="beam_line_visual">
+        <pose>0 10 0.1 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.15 20 0.02</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.0 1.0 0.3 0.8</ambient>
+          <diffuse>0.0 1.0 0.4 0.9</diffuse>
+          <emissive>0.0 1.0 0.3 1</emissive>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

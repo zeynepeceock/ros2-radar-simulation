@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="radar_station">
+    <static>true</static>
+    <link name="base_link">
+      <pose>0 0 0.4 0 0 0</pose>
+      <collision name="base_collision">
+        <geometry>
+          <cylinder>
+            <radius>1.2</radius>
+            <length>0.8</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="base_visual">
+        <geometry>
+          <cylinder>
+            <radius>1.2</radius>
+            <length>0.8</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.35 0.38 0.4 1</ambient>
+          <diffuse>0.45 0.48 0.5 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <link name="tower_link">
+      <pose>0 0 1.6 0 0 0</pose>
+      <collision name="tower_collision">
+        <geometry>
+          <cylinder>
+            <radius>0.35</radius>
+            <length>2.4</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="tower_visual">
+        <geometry>
+          <cylinder>
+            <radius>0.35</radius>
+            <length>2.4</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.5 0.52 0.55 1</ambient>
+          <diffuse>0.6 0.62 0.65 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <joint name="tower_joint" type="fixed">
+      <parent>base_link</parent>
+      <child>tower_link</child>
+    </joint>
+  </model>
+</sdf>

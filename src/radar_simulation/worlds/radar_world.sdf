@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <world name="radar_world">
+    <gravity>0 0 -9.81</gravity>
+    <include><uri>model://sun</uri></include>
+    <include><uri>model://ground_plane</uri></include>
+
+    <model name="scan_zone">
+      <static>true</static>
+      <link name="link">
+        <visual name="zone">
+          <pose>0 0 0.01 0 0 0</pose>
+          <geometry><cylinder><radius>55</radius><length>0.01</length></cylinder></geometry>
+          <material>
+            <ambient>0.05 0.2 0.08 0.12</ambient>
+            <diffuse>0.08 0.25 0.1 0.15</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <include>
+      <uri>model://scanner_robot</uri>
+      <name>scanner_robot</name>
+      <pose>15 0 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://scanner_beam</uri>
+      <name>scanner_beam</name>
+      <pose>15 0 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://mobile_radar</uri>
+      <name>mobile_radar_1</name>
+      <pose>-20 15 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://mobile_radar</uri>
+      <name>mobile_radar_2</name>
+      <pose>-15 -20 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://mobile_radar</uri>
+      <name>mobile_radar_3</name>
+      <pose>25 20 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://aerial_drone</uri>
+      <name>aerial_drone_1</name>
+      <pose>-10 -5 12 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://aerial_drone</uri>
+      <name>aerial_drone_2</name>
+      <pose>12 5 18 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://aerial_drone</uri>
+      <name>aerial_drone_3</name>
+      <pose>0 20 15 0 0 0</pose>
+    </include>
+
+    <gui fullscreen="0">
+      <camera name="overview">
+        <pose>-25 -25 35 0 0.8 0.78</pose>
+        <view_controller>orbit</view_controller>
+      </camera>
+    </gui>
+    <scene>
+      <ambient>0.6 0.6 0.6 1</ambient>
+      <background>0.7 0.75 0.8 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <!-- ROS2 servisleri: /set_entity_state, /set_link_state -->
+    <plugin name="gazebo_ros_state" filename="libgazebo_ros_state.so">
+      <ros>
+        <namespace>/</namespace>
+      </ros>
+      <update_rate>100.0</update_rate>
+    </plugin>
+  </world>
+</sdf>
